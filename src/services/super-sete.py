@@ -14,7 +14,8 @@ class SuperSeteService(BaseService):
 
     @property
     def base_url(self) -> str:
-        return "https://servicebus2.caixa.gov.br/portaldeloterias/api/supersete"
+        # servicebus2 responds 500 for this lottery since October 2026
+        return "https://servicebus3.caixa.gov.br/portaldeloterias/api/supersete"
 
 
 def main():

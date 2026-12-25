@@ -54,23 +54,26 @@ def load_and_run_service(service_path: Path) -> bool:
 
     except Exception as e:
         logger.error(f"Service {service_name} failed with error: {e}", exc_info=True)
-        # Check if running in GitHub Actions to show a workflow warning
+        # Check if running in GitHub Actions to show a workflow error
         if os.getenv("GITHUB_ACTIONS") == "true":
             print(
-                f"::warning title=Service Failure::Service {service_name} failed: {e}"
+                f"::error title=Service Failure::Service {service_name} failed: {e}"
             )
         return False
 
 
-def run_all_services():
+def run_all_services() -> bool:
     """
     Discover and run all service modules in the services folder.
+
+    Returns:
+        True if every service ran successfully, False otherwise.
     """
     services_dir = Path(__file__).parent / "services"
 
     if not services_dir.exists():
         logger.error(f"Services directory not found: {services_dir}")
-        return
+        return False
 
     # Add services directory to path for imports
     if str(services_dir) not in sys.path:
@@ -82,12 +85,14 @@ def run_all_services():
             f
             for f in services_dir.glob("*.py")
             if f.stem not in ("__init__", "base") and not f.stem.startswith("_")
-        ]
+        ],
+        # By stem, so mega-sena runs before mega-sena-da-virada, which reads its data
+        key=lambda f: f.stem,
     )
 
     if not service_files:
         logger.warning("No service files found in services directory")
-        return
+        return False
 
     logger.info(f"Found {len(service_files)} service(s) to run")
 
@@ -102,7 +107,8 @@ def run_all_services():
     logger.info(
         f"Execution complete. Success: {results['success']}, Failed: {results['failed']}"
     )
+    return results["failed"] == 0
 
 
 if __name__ == "__main__":
-    run_all_services()
+    sys.exit(0 if run_all_services() else 1)

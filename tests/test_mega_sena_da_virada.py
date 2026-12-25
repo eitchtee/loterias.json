@@ -1,8 +1,9 @@
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock
 
 SERVICES = Path(__file__).resolve().parents[1] / "src" / "services"
 sys.path.insert(0, str(SERVICES))
@@ -13,48 +14,22 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
-def draw(numero, data, indicador):
-    return {
-        "numero": numero,
-        "dataApuracao": data,
-        "indicadorConcursoEspecial": indicador,
-        "listaDezenas": ["01"],
-    }
-
-
 class MegaSenaDaViradaTests(unittest.TestCase):
-    def setUp(self):
-        self.service = object.__new__(module.MegaSenaDaViradaService)
-        self.service.logger = MagicMock()
-        self.service.session = MagicMock()
-
-    def test_is_virada(self):
-        for args, expected in [
-            ((931, "31/12/2007", 1), False),
-            ((1035, "31/12/2008", 1), True),
-            ((2810, "31/12/2024", 2), True),
-            ((2955, "01/01/2026", 2), True),
-            ((3010, "24/05/2026", 2), False),
-            ((3099, "15/12/2026", 1), False),
-        ]:
-            with self.subTest(args):
-                self.assertIs(self.service._is_virada(draw(*args)), expected)
-
-    def test_latest_draw_bypasses_cache(self):
-        cache_ctx = self.service.session.cache_disabled.return_value
-
-        def fetch_json():
-            cache_ctx.__enter__.assert_called_once_with()
-            cache_ctx.__exit__.assert_not_called()
-            return draw(1, "31/12/2026", 2)
-
-        self.service.fetch_json = fetch_json
-        self.service.save_json = MagicMock()
-
-        self.service.run()
-
-        cache_ctx.__exit__.assert_called_once()
-        self.assertEqual(self.service.save_json.call_args.args[0][0]["concurso"], 1)
+    def test_keeps_only_virada_draws(self):
+        draws = [
+            {"concurso": 931, "data": "31/12/2007"},
+            {"concurso": 1035, "data": "31/12/2008"},
+            {"concurso": 2955, "data": "01/01/2026"},
+            {"concurso": 3010, "data": "24/05/2026"},
+        ]
+        service = module.MegaSenaDaViradaService()
+        with tempfile.TemporaryDirectory() as tmp:
+            service.data_dir = Path(tmp)
+            service.save_json(draws, "mega-sena.json")
+            service.run()
+            path = service.data_dir / "mega-sena-da-virada.json"
+            result = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual([d["concurso"] for d in result], [1035, 2955])
 
 
 if __name__ == "__main__":

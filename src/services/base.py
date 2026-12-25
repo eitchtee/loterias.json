@@ -5,12 +5,15 @@ All lottery services should inherit from this class.
 
 import json
 import logging
+import time
 from abc import ABC, abstractmethod
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-import requests_cache
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 
 class BaseService(ABC):
@@ -22,40 +25,40 @@ class BaseService(ABC):
         - base_url: The API endpoint URL
 
     Optionally override:
-        - cache_name: The cache folder name (defaults to service name)
+        - unavailable: Draws the API is known not to serve
 
     The run() method is provided by default and handles:
-        - Loading existing draws
-        - Fetching missing draws (supports gaps)
+        - Loading existing draws, which are never dropped
+        - Fetching missing draws (supports gaps) and rechecking the latest ones
         - Saving as sorted JSON array
+        - Raising if any draw could not be updated
     """
 
-    # Cache expiration: 6 months (approximately 180 days)
-    CACHE_EXPIRATION = timedelta(days=180)
+    # Recent draws fetched again on every run, in case the API corrects them
+    RECHECK = 5
+
+    # Seconds between requests: the API blocks clients that send bursts
+    REQUEST_DELAY = 1
+
+    # Days past the announced next draw before the API is considered stale
+    STALE_AFTER = timedelta(days=3)
+
+    unavailable: frozenset[int] = frozenset()
 
     def __init__(self):
         self.logger = logging.getLogger(self.__class__.__name__)
         self.data_dir = Path(__file__).parent.parent.parent / "data"
-        self.cache_dir = Path(__file__).parent.parent.parent / "cache"
-
-        # Set up cached session with JSON file backend
-        cache_path = self.cache_dir / self.cache_name
-        cache_path.mkdir(parents=True, exist_ok=True)
-
-        self.session = requests_cache.CachedSession(
-            cache_name=str(cache_path),
-            backend="filesystem",
-            serializer="json",
-            expire_after=self.CACHE_EXPIRATION,
+        self.session = requests.Session()
+        self.session.mount(
+            "https://",
+            HTTPAdapter(
+                max_retries=Retry(
+                    total=3,
+                    backoff_factor=2,
+                    status_forcelist=(429, 500, 502, 503, 504),
+                )
+            ),
         )
-
-    @property
-    def cache_name(self) -> str:
-        """
-        Cache folder name. Override this to share cache between services.
-        Defaults to the service name.
-        """
-        return self.name
 
     @property
     @abstractmethod
@@ -69,7 +72,7 @@ class BaseService(ABC):
         """Base API endpoint URL."""
         pass
 
-    def fetch(self, url: str | None = None, **kwargs) -> requests_cache.Response:
+    def fetch(self, url: str | None = None, **kwargs) -> requests.Response:
         """
         Make a GET request to the API.
 
@@ -83,7 +86,7 @@ class BaseService(ABC):
         target_url = url or self.base_url
         self.logger.debug(f"Fetching: {target_url}")
 
-        response = self.session.get(target_url, **kwargs)
+        response = self.session.get(target_url, timeout=30, **kwargs)
         response.raise_for_status()
 
         return response
@@ -136,35 +139,74 @@ class BaseService(ABC):
             "resultado": raw_data["listaDezenas"],
         }
 
+    def load_draws(self) -> dict[int, dict]:
+        """Load the draws already saved, keyed by concurso."""
+        path = self.data_dir / f"{self.name}.json"
+        if not path.exists():
+            return {}
+        return {d["concurso"]: d for d in json.loads(path.read_text(encoding="utf-8"))}
+
+    def parse_draw(self, concurso: int, raw_data: dict, sizes: dict | None) -> dict:
+        """Transform a raw draw, rejecting responses that are wrong or incomplete."""
+        if raw_data["numero"] != concurso:
+            raise ValueError(f"API returned draw {raw_data['numero']}")
+
+        draw = self.transform_draw(raw_data)
+        datetime.strptime(draw["data"], "%d/%m/%Y")
+        if not all(draw.values()) or (sizes and result_sizes(draw) != sizes):
+            raise ValueError(f"Incomplete draw: {draw}")
+        return draw
+
     def run(self) -> None:
-        """Collect all lottery results for this service."""
+        """Collect missing and recent lottery results for this service."""
         self.logger.info(f"Starting {self.name} data collection...")
 
-        # Get the latest draw to find the current max concurso
-        # Always bypass cache so new concursos can be detected on every run
-        with self.session.cache_disabled():
-            latest_raw = self.fetch_json()
-        latest_concurso = latest_raw["numero"]
-        self.logger.info(f"Latest concurso is {latest_concurso}")
+        draws = self.load_draws()
+        sizes = result_sizes(draws[max(draws)]) if draws else None
 
-        # Fetch all draws (cache handles avoiding redundant requests)
-        draws = {}
-        draws[latest_concurso] = self.transform_draw(latest_raw)
+        latest_raw = self.fetch_json()
+        latest = latest_raw["numero"]
+        self.logger.info(f"Latest concurso is {latest}")
 
-        for concurso in range(1, latest_concurso):
+        errors = []
+        for concurso in range(1, latest + 1):
+            if concurso in self.unavailable or (
+                concurso in draws and concurso < latest - self.RECHECK
+            ):
+                continue
             try:
-                raw_data = self.fetch_json(f"{self.base_url}/{concurso}")
-                draws[concurso] = self.transform_draw(raw_data)
+                if concurso == latest:
+                    raw_data = latest_raw
+                else:
+                    time.sleep(self.REQUEST_DELAY)
+                    raw_data = self.fetch_json(f"{self.base_url}/{concurso}")
+                draw = self.parse_draw(concurso, raw_data, sizes)
             except Exception as e:
                 self.logger.warning(
                     f"Could not fetch draw {concurso} for {self.name}: {e}"
                 )
+                errors.append(f"draw {concurso}: {e}")
                 continue
 
-        # Sort by concurso number and save
-        sorted_draws = sorted(draws.values(), key=lambda x: x["concurso"])
-        self.save_json(sorted_draws)
+            if concurso in draws and draws[concurso] != draw:
+                self.logger.warning(f"API changed {draws[concurso]} to {draw}")
+            draws[concurso] = draw
 
-        self.logger.info(
-            f"{self.name} data collection finished. Total: {len(sorted_draws)}"
-        )
+        self.save_json([draws[concurso] for concurso in sorted(draws)])
+        self.logger.info(f"{self.name} data collection finished. Total: {len(draws)}")
+
+        next_date = latest_raw.get("dataProximoConcurso")
+        if (
+            next_date
+            and datetime.strptime(next_date, "%d/%m/%Y") + self.STALE_AFTER
+            < datetime.now()
+        ):
+            errors.append(f"API is stale, next draw was expected on {next_date}")
+
+        if errors:
+            raise RuntimeError(f"{len(errors)} problem(s), first: {errors[0]}")
+
+
+def result_sizes(draw: dict) -> dict:
+    """Count the numbers in each result list of a draw."""
+    return {key: len(value) for key, value in draw.items() if isinstance(value, list)}

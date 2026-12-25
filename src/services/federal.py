@@ -8,6 +8,9 @@ from base import BaseService
 class FederalService(BaseService):
     """Service for collecting Federal lottery results."""
 
+    # The API responds 500 for these draws
+    unavailable = frozenset([*range(5367, 5376), *range(5490, 5499)])
+
     @property
     def name(self) -> str:
         return "federal"
