@@ -16,7 +16,7 @@ O sistema coleta automaticamente os resultados históricos e se mantém atualiza
 - Federal
 - +Milionária (inclui Trevos)
 - Super Sete
-- Mega-Sena da Virada (sorteios de 31/12)
+- Mega-Sena da Virada (sorteios de 31/12 ou, quando adiados, 01/01)
 
 ## Formato dos Dados
 

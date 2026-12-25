@@ -1,6 +1,6 @@
 """
 Mega-Sena da Virada lottery data collection service.
-Filters Mega-Sena draws where indicadorConcursoEspecial == 2 or date is 31/12 (2008+).
+Filters Mega-Sena draws held on 31/12 (2008+), or on 01/01 when flagged as special.
 Uses cached API responses shared with mega-sena service.
 """
 
@@ -28,31 +28,27 @@ class MegaSenaDaViradaService(BaseService):
         Check if a draw is a Mega-Sena da Virada.
 
         A draw is considered Virada if:
-        - indicadorConcursoEspecial == 2 (official API indicator), OR
-        - Date is 31/12 and year is 2008 or later (first Virada was 2008)
+        - Date is 31/12 and year is 2008 or later (first Virada was 2008), OR
+        - Date is 01/01 and indicadorConcursoEspecial == 2 (e.g. draw 2955)
+
+        The indicator alone is not enough: other special draws also use it (e.g. 3010).
         """
-        # Check official indicator
-        if raw_data.get("indicadorConcursoEspecial") == 2:
-            return True
+        day, month, year = raw_data["dataApuracao"].split("/")
+        if (day, month) == ("31", "12"):
+            return int(year) >= 2008
 
-        # Fallback: check date (DD/MM/YYYY format)
-        date_str = raw_data.get("dataApuracao", "")
-        if date_str.startswith("31/12"):
-            try:
-                year = int(date_str.split("/")[2])
-                if year >= 2008:
-                    return True
-            except (IndexError, ValueError):
-                pass
-
-        return False
+        return (day, month) == ("01", "01") and raw_data.get(
+            "indicadorConcursoEspecial"
+        ) == 2
 
     def run(self) -> None:
         """Fetch all Mega-Sena draws and filter Virada draws."""
         self.logger.info("Starting Mega-Sena da Virada data collection...")
 
         # Get the latest draw to find the current max concurso
-        latest_raw = self.fetch_json()
+        # Always bypass cache so new concursos can be detected on every run
+        with self.session.cache_disabled():
+            latest_raw = self.fetch_json()
         latest_concurso = latest_raw["numero"]
         self.logger.info(f"Latest concurso is {latest_concurso}")
 

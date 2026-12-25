@@ -9,6 +9,7 @@ on:
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    environment: caixa
     permissions:
       contents: write
     
@@ -25,6 +26,9 @@ jobs:
         run: pip install -r requirements.txt
       
       - name: Run lottery data collection
+        env:
+          # A Caixa responde 403 aos IPs do GitHub
+          HTTPS_PROXY: ${{ secrets.CAIXA_PROXY }}
         run: python src/main.py
       
       - name: Commit and push changes
