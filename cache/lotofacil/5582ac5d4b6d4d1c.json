@@ -1,0 +1,157 @@
+{
+  "cookies": {
+    "__uzmc": "8648112452688",
+    "__uzmd": "1798173416"
+  },
+  "created_at": "2026-12-25T04:36:56.657668+00:00",
+  "elapsed": 0.248836,
+  "encoding": "utf-8",
+  "expires": "2027-06-23T04:36:56.657636+00:00",
+  "headers": {
+    "Cache-Control": "no-cache",
+    "Connection": "keep-alive",
+    "Content-Encoding": "gzip",
+    "Content-Type": "application/json",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Date": "Fri, 25 Dec 2026 04:36:56 GMT",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "Set-Cookie": "__uzmc=8648112452688; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:56 GMT; Max-Age=15724800; SameSite=Lax, __uzmd=1798173416; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:56 GMT; Max-Age=15724800; SameSite=Lax",
+    "ShieldSquare-Response": "0",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Azion-Edge-Location": "CGH",
+    "X-Azion-Request-Id": "d1b5b24d147296e4d7ef5ec77e2690f2",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "deny",
+    "X-XSS-Protection": "1; mode=block",
+    "xS": "005c"
+  },
+  "reason": "OK",
+  "request": {
+    "cookies": {
+      "__uzma": "a5bc0d80-0747-419f-b743-c78064d43df2",
+      "__uzmb": "1798173401",
+      "__uzme": "0499",
+      "__uzmc": "6451112163423",
+      "__uzmd": "1798173416"
+    },
+    "headers": {
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate, zstd",
+      "Connection": "keep-alive",
+      "Cookie": "__uzma=a5bc0d80-0747-419f-b743-c78064d43df2; __uzmb=1798173401; __uzme=0499; __uzmc=6451112163423; __uzmd=1798173416",
+      "User-Agent": "python-requests/2.34.2"
+    },
+    "method": "GET",
+    "url": "https://servicebus2.caixa.gov.br/portaldeloterias/api/lotofacil/3856"
+  },
+  "status_code": 200,
+  "url": "https://servicebus2.caixa.gov.br/portaldeloterias/api/lotofacil/3856",
+  "_decoded_content": {
+    "acumulado": false,
+    "dataApuracao": "16/12/2026",
+    "dataProximoConcurso": "17/12/2026",
+    "dezenasSorteadasOrdemSorteio": [
+      "03",
+      "02",
+      "22",
+      "07",
+      "25",
+      "08",
+      "05",
+      "11",
+      "19",
+      "10",
+      "24",
+      "20",
+      "15",
+      "04",
+      "01"
+    ],
+    "exibirDetalhamentoPorCidade": false,
+    "id": null,
+    "indicadorConcursoEspecial": 1,
+    "listaDezenas": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "07",
+      "08",
+      "10",
+      "11",
+      "15",
+      "19",
+      "20",
+      "22",
+      "24",
+      "25"
+    ],
+    "listaDezenasSegundoSorteio": null,
+    "listaMunicipioUFGanhadores": [
+      {
+        "ganhadores": 1,
+        "municipio": "CANAL ELETRONICO",
+        "nomeFatansiaUL": "",
+        "posicao": 1,
+        "serie": "",
+        "uf": "--"
+      }
+    ],
+    "listaRateioPremio": [
+      {
+        "descricaoFaixa": "15 acertos",
+        "faixa": 1,
+        "numeroDeGanhadores": 1,
+        "valorPremio": 1129472.82
+      },
+      {
+        "descricaoFaixa": "14 acertos",
+        "faixa": 2,
+        "numeroDeGanhadores": 241,
+        "valorPremio": 1403.82
+      },
+      {
+        "descricaoFaixa": "13 acertos",
+        "faixa": 3,
+        "numeroDeGanhadores": 9012,
+        "valorPremio": 35.0
+      },
+      {
+        "descricaoFaixa": "12 acertos",
+        "faixa": 4,
+        "numeroDeGanhadores": 104553,
+        "valorPremio": 14.0
+      },
+      {
+        "descricaoFaixa": "11 acertos",
+        "faixa": 5,
+        "numeroDeGanhadores": 522463,
+        "valorPremio": 7.0
+      }
+    ],
+    "listaResultadoEquipeEsportiva": null,
+    "localSorteio": "ESPA\u00c7O DA SORTE",
+    "nomeMunicipioUFSorteio": "S\u00c3O PAULO, SP",
+    "nomeTimeCoracaoMesSorte": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "numero": 3856,
+    "numeroConcursoAnterior": 3855,
+    "numeroConcursoFinal_0_5": 3860,
+    "numeroConcursoProximo": 3857,
+    "numeroJogo": 8,
+    "observacao": "",
+    "premiacaoContingencia": null,
+    "tipoJogo": "LOTOFACIL",
+    "tipoPublicacao": 3,
+    "ultimoConcurso": true,
+    "valorArrecadado": 19287128.0,
+    "valorAcumuladoConcurso_0_5": 1538739.84,
+    "valorAcumuladoConcursoEspecial": 35143199.82,
+    "valorAcumuladoProximoConcurso": 0.0,
+    "valorEstimadoProximoConcurso": 2000000.0,
+    "valorSaldoReservaGarantidora": 0.0,
+    "valorTotalPremioFaixaUm": 0.0
+  }
+}

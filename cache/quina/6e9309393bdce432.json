@@ -1,0 +1,122 @@
+{
+  "cookies": {
+    "__uzmc": "9358910627658",
+    "__uzmd": "1798173466"
+  },
+  "created_at": "2026-12-25T04:37:46.978952+00:00",
+  "elapsed": 0.204786,
+  "encoding": "utf-8",
+  "expires": "2027-06-23T04:37:46.978921+00:00",
+  "headers": {
+    "Cache-Control": "no-cache",
+    "Connection": "keep-alive",
+    "Content-Encoding": "gzip",
+    "Content-Type": "application/json",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Date": "Fri, 25 Dec 2026 04:37:46 GMT",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "Set-Cookie": "__uzmc=9358910627658; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:37:46 GMT; Max-Age=15724800; SameSite=Lax, __uzmd=1798173466; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:37:46 GMT; Max-Age=15724800; SameSite=Lax",
+    "ShieldSquare-Response": "0",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Azion-Edge-Location": "CGH",
+    "X-Azion-Request-Id": "f273f17ef363f19501f1b5e4f2f89213",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "deny",
+    "X-XSS-Protection": "1; mode=block",
+    "xS": "042"
+  },
+  "reason": "OK",
+  "request": {
+    "cookies": {
+      "__uzma": "61274c0f-0c39-4db0-b99a-dae7f5aef101",
+      "__uzmb": "1798173449",
+      "__uzme": "0783",
+      "__uzmc": "9358910327658",
+      "__uzmd": "1798173466"
+    },
+    "headers": {
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate, zstd",
+      "Connection": "keep-alive",
+      "Cookie": "__uzma=61274c0f-0c39-4db0-b99a-dae7f5aef101; __uzmb=1798173449; __uzme=0783; __uzmc=9358910327658; __uzmd=1798173466",
+      "User-Agent": "python-requests/2.34.2"
+    },
+    "method": "GET",
+    "url": "https://servicebus2.caixa.gov.br/portaldeloterias/api/quina/7192"
+  },
+  "status_code": 200,
+  "url": "https://servicebus2.caixa.gov.br/portaldeloterias/api/quina/7192",
+  "_decoded_content": {
+    "acumulado": true,
+    "dataApuracao": "21/12/2026",
+    "dataProximoConcurso": "22/12/2026",
+    "dezenasSorteadasOrdemSorteio": [
+      "53",
+      "24",
+      "59",
+      "23",
+      "05"
+    ],
+    "exibirDetalhamentoPorCidade": false,
+    "id": null,
+    "indicadorConcursoEspecial": 1,
+    "listaDezenas": [
+      "05",
+      "23",
+      "24",
+      "53",
+      "59"
+    ],
+    "listaDezenasSegundoSorteio": null,
+    "listaMunicipioUFGanhadores": [],
+    "listaRateioPremio": [
+      {
+        "descricaoFaixa": "5 acertos",
+        "faixa": 1,
+        "numeroDeGanhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricaoFaixa": "4 acertos",
+        "faixa": 2,
+        "numeroDeGanhadores": 56,
+        "valorPremio": 5891.09
+      },
+      {
+        "descricaoFaixa": "3 acertos",
+        "faixa": 3,
+        "numeroDeGanhadores": 3932,
+        "valorPremio": 79.9
+      },
+      {
+        "descricaoFaixa": "2 acertos",
+        "faixa": 4,
+        "numeroDeGanhadores": 89023,
+        "valorPremio": 3.52
+      }
+    ],
+    "listaResultadoEquipeEsportiva": null,
+    "localSorteio": "ESPA\u00c7O DA SORTE",
+    "nomeMunicipioUFSorteio": "S\u00c3O PAULO, SP",
+    "nomeTimeCoracaoMesSorte": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+    "numero": 7192,
+    "numeroConcursoAnterior": 7191,
+    "numeroConcursoFinal_0_5": 7195,
+    "numeroConcursoProximo": 7193,
+    "numeroJogo": 3,
+    "observacao": "",
+    "premiacaoContingencia": null,
+    "tipoJogo": "QUINA",
+    "tipoPublicacao": 3,
+    "ultimoConcurso": true,
+    "valorArrecadado": 7538172.0,
+    "valorAcumuladoConcurso_0_5": 3587451.33,
+    "valorAcumuladoConcursoEspecial": 7416447.62,
+    "valorAcumuladoProximoConcurso": 2112713.96,
+    "valorEstimadoProximoConcurso": 3000000.0,
+    "valorSaldoReservaGarantidora": 0.0,
+    "valorTotalPremioFaixaUm": 0.0
+  }
+}

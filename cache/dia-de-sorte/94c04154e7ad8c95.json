@@ -1,0 +1,132 @@
+{
+  "cookies": {
+    "__uzmc": "9695810082500",
+    "__uzmd": "1798173372"
+  },
+  "created_at": "2026-12-25T04:36:12.478270+00:00",
+  "elapsed": 0.208199,
+  "encoding": "utf-8",
+  "expires": "2027-06-23T04:36:12.478239+00:00",
+  "headers": {
+    "Cache-Control": "no-cache",
+    "Connection": "keep-alive",
+    "Content-Encoding": "gzip",
+    "Content-Type": "application/json",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Date": "Fri, 25 Dec 2026 04:36:12 GMT",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "Set-Cookie": "__uzmc=9695810082500; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:12 GMT; Max-Age=15724800; SameSite=Lax, __uzmd=1798173372; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:12 GMT; Max-Age=15724800; SameSite=Lax",
+    "ShieldSquare-Response": "0",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Accept-Encoding",
+    "X-Azion-Edge-Location": "CGH",
+    "X-Azion-Request-Id": "7408618c01b84f04c9b680ec4a19ab40",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "deny",
+    "X-XSS-Protection": "1; mode=block",
+    "xS": "042"
+  },
+  "reason": "OK",
+  "request": {
+    "cookies": {
+      "__uzma": "b15b2a25-ac0f-46f5-a3fc-0f3afbe4a52b",
+      "__uzmb": "1798173363",
+      "__uzme": "5037",
+      "__uzmc": "638119779946",
+      "__uzmd": "1798173372"
+    },
+    "headers": {
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate, zstd",
+      "Connection": "keep-alive",
+      "Cookie": "__uzma=b15b2a25-ac0f-46f5-a3fc-0f3afbe4a52b; __uzmb=1798173363; __uzme=5037; __uzmc=638119779946; __uzmd=1798173372",
+      "User-Agent": "python-requests/2.34.2"
+    },
+    "method": "GET",
+    "url": "https://servicebus2.caixa.gov.br/portaldeloterias/api/diadesorte/1377"
+  },
+  "status_code": 200,
+  "url": "https://servicebus2.caixa.gov.br/portaldeloterias/api/diadesorte/1377",
+  "_decoded_content": {
+    "acumulado": true,
+    "dataApuracao": "19/12/2026",
+    "dataProximoConcurso": "21/12/2026",
+    "dezenasSorteadasOrdemSorteio": [
+      "31",
+      "08",
+      "30",
+      "27",
+      "06",
+      "07",
+      "11"
+    ],
+    "exibirDetalhamentoPorCidade": false,
+    "id": null,
+    "indicadorConcursoEspecial": 1,
+    "listaDezenas": [
+      "06",
+      "07",
+      "08",
+      "11",
+      "27",
+      "30",
+      "31"
+    ],
+    "listaDezenasSegundoSorteio": null,
+    "listaMunicipioUFGanhadores": [],
+    "listaRateioPremio": [
+      {
+        "descricaoFaixa": "7 acertos",
+        "faixa": 1,
+        "numeroDeGanhadores": 0,
+        "valorPremio": 0.0
+      },
+      {
+        "descricaoFaixa": "6 acertos",
+        "faixa": 2,
+        "numeroDeGanhadores": 39,
+        "valorPremio": 2472.11
+      },
+      {
+        "descricaoFaixa": "5 acertos",
+        "faixa": 3,
+        "numeroDeGanhadores": 1672,
+        "valorPremio": 25.0
+      },
+      {
+        "descricaoFaixa": "4 acertos",
+        "faixa": 4,
+        "numeroDeGanhadores": 20592,
+        "valorPremio": 5.0
+      },
+      {
+        "descricaoFaixa": "M\u00eas da Sorte",
+        "faixa": 5,
+        "numeroDeGanhadores": 65400,
+        "valorPremio": 2.5
+      }
+    ],
+    "listaResultadoEquipeEsportiva": null,
+    "localSorteio": "ESPA\u00c7O DA SORTE",
+    "nomeMunicipioUFSorteio": "S\u00c3O PAULO, SP",
+    "nomeTimeCoracaoMesSorte": "Agosto",
+    "numero": 1377,
+    "numeroConcursoAnterior": 1376,
+    "numeroConcursoFinal_0_5": 0,
+    "numeroConcursoProximo": 1378,
+    "numeroJogo": 11,
+    "observacao": "",
+    "premiacaoContingencia": null,
+    "tipoJogo": "DIA_DE_SORTE",
+    "tipoPublicacao": 3,
+    "ultimoConcurso": true,
+    "valorArrecadado": 1841090.0,
+    "valorAcumuladoConcurso_0_5": 0.0,
+    "valorAcumuladoConcursoEspecial": 0.0,
+    "valorAcumuladoProximoConcurso": 649189.6,
+    "valorEstimadoProximoConcurso": 900000.0,
+    "valorSaldoReservaGarantidora": 0.0,
+    "valorTotalPremioFaixaUm": 0.0
+  }
+}

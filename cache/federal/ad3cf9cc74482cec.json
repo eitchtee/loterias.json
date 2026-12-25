@@ -1,45 +1,46 @@
 {
   "cookies": {
-    "__uzmc": "849686718976",
-    "__uzmd": "1780552275"
+    "__uzmc": "657146755450",
+    "__uzmd": "1798173397"
   },
-  "created_at": "2026-06-04T05:51:15.468576+00:00",
-  "elapsed": 0.218024,
+  "created_at": "2026-12-25T04:36:37.259507+00:00",
+  "elapsed": 0.249493,
   "encoding": "utf-8",
-  "expires": "2026-12-01T05:51:15.468545+00:00",
+  "expires": "2027-06-23T04:36:37.259477+00:00",
   "headers": {
     "Cache-Control": "no-cache",
     "Connection": "keep-alive",
     "Content-Encoding": "gzip",
     "Content-Type": "application/json",
     "Cross-Origin-Opener-Policy": "same-origin",
-    "Date": "Thu, 04 Jun 2026 05:51:15 GMT",
+    "Date": "Fri, 25 Dec 2026 04:36:37 GMT",
     "Expires": "-1",
     "Pragma": "no-cache",
-    "Set-Cookie": "__uzmc=849686718976; HttpOnly; path=/; Expires=Thu, 03-Dec-26 05:51:15 GMT ; Max-Age=15724800; SameSite=Lax, __uzmd=1780552275; HttpOnly; path=/; Expires=Thu, 03-Dec-26 05:51:15 GMT ; Max-Age=15724800; SameSite=Lax",
+    "Set-Cookie": "__uzmc=657146755450; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:37 GMT; Max-Age=15724800; SameSite=Lax, __uzmd=1798173397; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:37 GMT; Max-Age=15724800; SameSite=Lax",
+    "ShieldSquare-Response": "0",
     "Transfer-Encoding": "chunked",
     "Vary": "Accept-Encoding",
-    "X-Azion-Edge-Location": "IAD",
-    "X-Azion-Request-Id": "79cd547b233c27ad0d8b36bc1bd9ca3c",
+    "X-Azion-Edge-Location": "CGH",
+    "X-Azion-Request-Id": "d616691166cbab16e76d4fd8340f8d09",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "deny",
     "X-XSS-Protection": "1; mode=block",
-    "xS": "011"
+    "xS": "006c"
   },
   "reason": "OK",
   "request": {
     "cookies": {
-      "__uzma": "71738f26-0361-4cc1-ba81-8b550b2e333f",
-      "__uzmb": "1780552261",
-      "__uzme": "1111",
-      "__uzmc": "614346483674",
-      "__uzmd": "1780552274"
+      "__uzma": "2fd69bbc-b324-4949-8ab4-b2d84598b71e",
+      "__uzmb": "1798173384",
+      "__uzme": "3724",
+      "__uzmc": "640686442353",
+      "__uzmd": "1798173396"
     },
     "headers": {
       "Accept": "*/*",
       "Accept-Encoding": "gzip, deflate, zstd",
       "Connection": "keep-alive",
-      "Cookie": "__uzma=71738f26-0361-4cc1-ba81-8b550b2e333f; __uzmb=1780552261; __uzme=1111; __uzmc=614346483674; __uzmd=1780552274",
+      "Cookie": "__uzma=2fd69bbc-b324-4949-8ab4-b2d84598b71e; __uzmb=1798173384; __uzme=3724; __uzmc=640686442353; __uzmd=1798173396",
       "User-Agent": "python-requests/2.34.2"
     },
     "method": "GET",
@@ -50,7 +51,7 @@
   "_decoded_content": {
     "acumulado": false,
     "dataApuracao": "30/05/2026",
-    "dataProximoConcurso": "",
+    "dataProximoConcurso": "03/06/2026",
     "dezenasSorteadasOrdemSorteio": [
       "017254",
       "061725",

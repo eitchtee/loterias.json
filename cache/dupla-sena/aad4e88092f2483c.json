@@ -1,45 +1,46 @@
 {
   "cookies": {
-    "__uzmc": "141911317841",
-    "__uzmd": "1780377915"
+    "__uzmc": "375841311739",
+    "__uzmd": "1798173378"
   },
-  "created_at": "2026-06-02T05:25:15.812207+00:00",
-  "elapsed": 0.211742,
+  "created_at": "2026-12-25T04:36:18.316557+00:00",
+  "elapsed": 0.223884,
   "encoding": "utf-8",
-  "expires": "2026-11-29T05:25:15.812177+00:00",
+  "expires": "2027-06-23T04:36:18.316526+00:00",
   "headers": {
     "Cache-Control": "no-cache",
     "Connection": "keep-alive",
     "Content-Encoding": "gzip",
     "Content-Type": "application/json",
     "Cross-Origin-Opener-Policy": "same-origin",
-    "Date": "Tue, 02 Jun 2026 05:25:15 GMT",
+    "Date": "Fri, 25 Dec 2026 04:36:18 GMT",
     "Expires": "-1",
     "Pragma": "no-cache",
-    "Set-Cookie": "__uzmc=141911317841; HttpOnly; path=/; Expires=Tue, 01-Dec-26 05:25:15 GMT ; Max-Age=15724800; SameSite=Lax, __uzmd=1780377915; HttpOnly; path=/; Expires=Tue, 01-Dec-26 05:25:15 GMT ; Max-Age=15724800; SameSite=Lax",
+    "Set-Cookie": "__uzmc=375841311739; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:18 GMT; Max-Age=15724800; SameSite=Lax, __uzmd=1798173378; HttpOnly; path=/; Expires=Fri, 25-Jun-27 04:36:18 GMT; Max-Age=15724800; SameSite=Lax",
+    "ShieldSquare-Response": "0",
     "Transfer-Encoding": "chunked",
     "Vary": "Accept-Encoding",
-    "X-Azion-Edge-Location": "IAD",
-    "X-Azion-Request-Id": "ec3d7c8f2d2e0e9a34d0e372f61467ea",
+    "X-Azion-Edge-Location": "CGH",
+    "X-Azion-Request-Id": "b1d41526f4686740c2825f0748d1c6f5",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "deny",
     "X-XSS-Protection": "1; mode=block",
-    "xS": "042"
+    "xS": "052"
   },
   "reason": "OK",
   "request": {
     "cookies": {
-      "__uzma": "605404c4-3bc3-4fb0-b906-72c0093bf26e",
-      "__uzmb": "1780377910",
-      "__uzme": "6342",
-      "__uzmc": "186081077742",
-      "__uzmd": "1780377910"
+      "__uzma": "31825bfb-5e90-4879-b3d0-dd793649241b",
+      "__uzmb": "1798173373",
+      "__uzme": "7771",
+      "__uzmc": "964251036712",
+      "__uzmd": "1798173373"
     },
     "headers": {
       "Accept": "*/*",
       "Accept-Encoding": "gzip, deflate, zstd",
       "Connection": "keep-alive",
-      "Cookie": "__uzma=605404c4-3bc3-4fb0-b906-72c0093bf26e; __uzmb=1780377910; __uzme=6342; __uzmc=186081077742; __uzmd=1780377910",
+      "Cookie": "__uzma=31825bfb-5e90-4879-b3d0-dd793649241b; __uzmb=1798173373; __uzme=7771; __uzmc=964251036712; __uzmd=1798173373",
       "User-Agent": "python-requests/2.34.2"
     },
     "method": "GET",

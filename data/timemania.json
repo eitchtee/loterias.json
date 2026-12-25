@@ -34621,5 +34621,159 @@
       "42"
     ],
     "time_do_coracao": "SAO JOSE /RS"
+  },
+  {
+    "concurso": 2474,
+    "data": "29/11/2026",
+    "resultado": [
+      "07",
+      "17",
+      "18",
+      "20",
+      "27",
+      "50",
+      "75"
+    ],
+    "time_do_coracao": "NAUTICO /PE"
+  },
+  {
+    "concurso": 2475,
+    "data": "01/12/2026",
+    "resultado": [
+      "09",
+      "13",
+      "21",
+      "23",
+      "59",
+      "61",
+      "68"
+    ],
+    "time_do_coracao": "VASCO DA GAMA /RJ"
+  },
+  {
+    "concurso": 2476,
+    "data": "03/12/2026",
+    "resultado": [
+      "06",
+      "25",
+      "29",
+      "34",
+      "53",
+      "59",
+      "69"
+    ],
+    "time_do_coracao": "AMERICA /MG"
+  },
+  {
+    "concurso": 2477,
+    "data": "06/12/2026",
+    "resultado": [
+      "16",
+      "20",
+      "28",
+      "29",
+      "39",
+      "42",
+      "46"
+    ],
+    "time_do_coracao": "CUIABA /MT"
+  },
+  {
+    "concurso": 2478,
+    "data": "08/12/2026",
+    "resultado": [
+      "05",
+      "23",
+      "49",
+      "59",
+      "62",
+      "64",
+      "71"
+    ],
+    "time_do_coracao": "MANAUS /AM"
+  },
+  {
+    "concurso": 2479,
+    "data": "10/12/2026",
+    "resultado": [
+      "01",
+      "08",
+      "09",
+      "14",
+      "35",
+      "49",
+      "65"
+    ],
+    "time_do_coracao": "AMERICA /RN"
+  },
+  {
+    "concurso": 2480,
+    "data": "13/12/2026",
+    "resultado": [
+      "03",
+      "24",
+      "30",
+      "49",
+      "59",
+      "67",
+      "75"
+    ],
+    "time_do_coracao": "FLAMENGO /RJ"
+  },
+  {
+    "concurso": 2481,
+    "data": "15/12/2026",
+    "resultado": [
+      "02",
+      "05",
+      "06",
+      "36",
+      "41",
+      "57",
+      "58"
+    ],
+    "time_do_coracao": "NOVA IGUACU /RJ"
+  },
+  {
+    "concurso": 2482,
+    "data": "17/12/2026",
+    "resultado": [
+      "11",
+      "18",
+      "36",
+      "53",
+      "61",
+      "64",
+      "66"
+    ],
+    "time_do_coracao": "ASA /AL"
+  },
+  {
+    "concurso": 2483,
+    "data": "19/12/2026",
+    "resultado": [
+      "31",
+      "38",
+      "43",
+      "47",
+      "48",
+      "60",
+      "61"
+    ],
+    "time_do_coracao": "VOLTA REDONDA /RJ"
+  },
+  {
+    "concurso": 2484,
+    "data": "22/12/2026",
+    "resultado": [
+      "08",
+      "28",
+      "32",
+      "36",
+      "53",
+      "54",
+      "55"
+    ],
+    "time_do_coracao": "BRASIL DE PELOTAS/RS"
   }
 ]
