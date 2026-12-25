@@ -8,6 +8,9 @@ from base import BaseService
 class SuperSeteService(BaseService):
     """Service for collecting Super Sete lottery results."""
 
+    # servicebus3 has a stricter rate limit
+    REQUEST_DELAY = 5
+
     @property
     def name(self) -> str:
         return "super-sete"
